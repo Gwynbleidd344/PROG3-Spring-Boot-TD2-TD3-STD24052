@@ -21,6 +21,11 @@ public class StudentController {
         return "Welcome "+ name;
     }
 
+    @GetMapping("/students")
+    public String getStudents() {
+        return studentService.getStudents();
+    }
+
     @PostMapping("/students")
     public List<Student> addStudents(@RequestBody List<Student> newStudents) {
         try {
