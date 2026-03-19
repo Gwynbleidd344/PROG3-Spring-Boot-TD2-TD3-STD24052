@@ -37,7 +37,12 @@ public class StudentController {
     }
 
     @PostMapping("/students")
-    public List<Student> addStudents(@RequestBody List<Student> newStudents) {
-        return studentService.addStudents(newStudents);
+    public ResponseEntity<List<Student>> addStudents(@RequestBody List<Student> newStudents) {
+        try {
+            studentService.addStudents(newStudents);
+            return ResponseEntity.status(HttpStatus.CREATED).body(studentService.getStudents());
+        } catch (Exception e) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
+        }
     }
 }

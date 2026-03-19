@@ -22,8 +22,7 @@ public class StudentService {
                 .orElse("No students found");
     }
 
-    public List<Student> addStudents(List<Student> newStudents) {
+    public void addStudents(List<Student> newStudents) {
         this.students.addAll(newStudents);
-        return getStudents();
     }
 }
