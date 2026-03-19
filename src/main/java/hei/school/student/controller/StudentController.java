@@ -3,6 +3,7 @@ package hei.school.student.controller;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -20,8 +21,11 @@ public class StudentController {
     private final StudentService studentService = new StudentService();
 
     @GetMapping("/welcome")
-    public String welcome(@RequestParam String name) {
-        return "Welcome "+ name;
+    public ResponseEntity<?> welcome(@RequestParam("name") String name) {
+        if (name.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le nom ne peut pas être vide");
+        }
+        return ResponseEntity.ok("Welcome " + name);
     }
 
     @GetMapping("/students")
