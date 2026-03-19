@@ -20,7 +20,7 @@ public class StudentController {
     private final StudentService studentService = new StudentService();
 
     @GetMapping("/welcome")
-    public String welcome(@RequestParam String name) {
+    public String welcome(@RequestParam("name") String name) {
         return "Welcome "+ name;
     }
 
