@@ -11,7 +11,11 @@ import hei.school.student.model.Student;
 public class StudentService {
     private List<Student> students = new ArrayList<>();
 
-    public String getStudents() {
+    public List<Student> getStudents() {
+        return students;
+    }
+
+    public String getAllStudentsNames() {
         return students.stream()
                 .map(student -> student.getFirstName()+" "+student.getLastName())
                 .reduce((s1, s2) -> s1 + ", " + s2)
@@ -20,6 +24,6 @@ public class StudentService {
 
     public List<Student> addStudents(List<Student> newStudents) {
         this.students.addAll(newStudents);
-        return students;
+        return getStudents();
     }
 }

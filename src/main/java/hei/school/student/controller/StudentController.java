@@ -2,11 +2,14 @@ package hei.school.student.controller;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import hei.school.student.model.Student;
 import hei.school.student.service.StudentService;
@@ -22,16 +25,15 @@ public class StudentController {
     }
 
     @GetMapping("/students")
-    public String getStudents() {
-        return studentService.getStudents();
+    public String getAllStudents(@RequestHeader("Accept") String accept) {
+        if (accept.equals("text/plain")) {
+            return studentService.getAllStudentsNames();
+        }
+        throw new ResponseStatusException(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Format non supporté");
     }
 
     @PostMapping("/students")
     public List<Student> addStudents(@RequestBody List<Student> newStudents) {
-        try {
-            return studentService.addStudents(newStudents);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        return studentService.addStudents(newStudents);
     }
 }
