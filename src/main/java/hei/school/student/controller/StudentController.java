@@ -29,11 +29,19 @@ public class StudentController {
     }
 
     @GetMapping("/students")
-    public String getAllStudents(@RequestHeader("Accept") String accept) {
-        if (accept.equals("text/plain")) {
-            return studentService.getAllStudentsNames();
+    public ResponseEntity<Object> getAllStudents(@RequestHeader("Accept") String accept) {
+        try {
+            if (accept.isBlank()) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+            }
+            return switch (accept) {
+                case "text/plain" -> ResponseEntity.ok(studentService.getAllStudentsNames().toString());
+                case "application/json" -> ResponseEntity.ok(studentService.getAllStudentsNames());
+                default -> throw new ResponseStatusException(HttpStatus.NOT_IMPLEMENTED);
+            };
+        } catch (Exception e) {
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
         }
-        throw new ResponseStatusException(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Format non supporté");
     }
 
     @PostMapping("/students")

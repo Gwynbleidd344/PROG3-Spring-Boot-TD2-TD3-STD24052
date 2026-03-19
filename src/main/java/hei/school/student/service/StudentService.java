@@ -15,11 +15,10 @@ public class StudentService {
         return students;
     }
 
-    public String getAllStudentsNames() {
+    public List<String> getAllStudentsNames() {
         return students.stream()
-                .map(student -> student.getFirstName()+" "+student.getLastName())
-                .reduce((s1, s2) -> s1 + ", " + s2)
-                .orElse("No students found");
+            .map(student -> student.getFirstName() + " " + student.getLastName())
+            .toList();
     }
 
     public void addStudents(List<Student> newStudents) {
